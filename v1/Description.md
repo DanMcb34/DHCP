@@ -1,6 +1,6 @@
 # Description
 
-### Introduction
+### Instroduction
 This is my first ever attempt in handling any packets ever. So I was naturally very hesitant to start reading raw packets right from a socket. So I started slow with some constant packets that I needed to properly manipulate as if I was a DHCP server. I did this whilst studying for Comptia Network+. My goal was to take what I'm learning and use it! With the eventual dream of having my own home lab that I can personally edit to exactly what I like. DHCP seemed very basic to me, but yes I was wrong. The pure amount of DHCP options is insane. I only managed to cover the basic ones that would get the DHCP working for normal devices. It contains loads of security issues that I can't wait to hack.
 
 ## Functions
