@@ -1,6 +1,6 @@
 # Description
 
-### Instroduction
+### Introduction
 This is my first ever attempt in handling any packets ever. So I was naturally very hesitant to start reading raw packets right from a socket. So I started slow with some constant packets that I needed to properly manipulate as if I was a DHCP server. I did this whilst studying for Comptia Network+. My goal was to take what I'm learning and use it! With the eventual dream of having my own home lab that I can personally edit to exactly what I like. DHCP seemed very basic to me, but yes I was wrong. The pure amount of DHCP options is insane. I only managed to cover the basic ones that would get the DHCP working for normal devices. It contains loads of security issues that I can't wait to hack.
 
 ## Functions
@@ -9,7 +9,7 @@ This is my first ever attempt in handling any packets ever. So I was naturally v
 [Flowchart](./Design/Start.md)
 [Code](./Code/mainScript.go)
 
-**Logic:** This takes the hardcoded values that should be the same for every single DHCP ever and saves them as global variables or constants. This will later be used to trace the packet and create a response. It also loads a [ScopeFile](./Design/ScopeFile.md). This maps each subnet's NID to the subnet mask and the location of the [LeaseFile](./LeaseFile.md)
+**Logic:** This takes the hardcoded values that should be the same for every single DHCP ever and saves them as global variables or constants. This will later be used to trace the packet and create a response. It also loads a [ScopeFile](./Design/ScopeFile.md). This maps each subnet's NID to the subnet mask and the location of the [LeasePool](./LeasePool.md)
 
 ### Main()
 [Flowchart](./Design/Main.md)
@@ -28,7 +28,7 @@ This is my first ever attempt in handling any packets ever. So I was naturally v
 [Flowchart](./Design/DHCPPacket/StandardIP.md)
 [Code](./Code/DHCPPacketScript.go)
 
-**Logic:** This handles the DHCPDiscover broadcasts. It will find the subnet file required and look for a free place by using the bitmap. Ensuring it doesn't take from the exclusion zone and verifying its not in [LeaseTemp](./Design/LeaseTemp.md), which is a file that holds all other DHCPDiscover requests that haven't been resolved just yet. It then calls [CreateOfferPacket](./Design/DHCPPacket/CreateOfferPacket) to create the resposne packet. 
+**Logic:** This handles the DHCPDiscover broadcasts. It will find the subnet file required and look for a free place by using the bitmap. Ensuring it doesn't take from the exclusion zone and verifying its not in [LeaseTemp](./Design/LeaseTemp.md), which is a file that holds all other DHCPDiscover requests that haven't been resolved just yet. It then calls [CreateOfferPacket](./Design/DHCPPacket/CreateOfferPacket.md) to create the resposne packet. 
 
 ### CreateOfferPacket()
 [Flowchart](./Design/DHCPPacket/CreateOfferPacket.md)
@@ -44,6 +44,12 @@ This is my first ever attempt in handling any packets ever. So I was naturally v
 
 ### DHCPPacket > RejectIP()
 [Flowchart](./Design/DHCPPacket/RejectIP.md)
+[Code](./Code/DHCPPacketScript.go)
+
+**Logic:** When a client detects that the IP given by the DHCP server is already in use (GARP) the client will sent DHCPDecline. The DHCP server responds to this by removing the Lease in [LeaseTemp](./Design/LeaseTemp.md) and blocking it from being used for 15 minutes by placing a false record in [LeasePool](./Design/LeasePool.md)
+
+### DHCPPacket > ReleaseIP()
+[Flowchart](./Design/DHCPPacket/ReleaseIP.md)
 [Code](./Code/DHCPPacketScript.go)
 
 **Logic:** This handles DHCPRelease packets, when a client disconnects gracefully. It checks the client's MAC against the one in the lease and removes it if correct, flipping the bitmap as well.
@@ -98,4 +104,6 @@ This is my first ever attempt in handling any packets ever. So I was naturally v
 **Definition:** *Some aspects of the BOOTP protocol were rather loosely defined in its original specification. In particular, only a general description was provided for the behavior of 'BOOTP relay agents'...*
 
 **Applied:** Using GIADDR in [GetLeaseFile](./Design/GetLeaseFile.md) to resolve relayed subnet scopes.
+
+
 
