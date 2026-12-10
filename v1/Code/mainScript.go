@@ -1,3 +1,5 @@
+// Owned By Daniel McBride
+
 package main
 
 import (
