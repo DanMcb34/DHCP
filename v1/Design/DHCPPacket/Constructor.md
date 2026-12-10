@@ -6,6 +6,8 @@ This first creates a buffer for our response and sets up our read and write poin
 This progresses the response packet forward and also captures any details I need to send the correct response. Then finally the magic cookie which tells me that everything beyond this point is DHCP options.
 I then begin to make decisions based on the options the client requested. To do this I use a dictionary of functions. I compare the first byte given to find the option type, put that into the dictionary to get the function that needs to be performed. Then progress the packet forward until the next option. Once Option 255 (End Option) has been detected or the max size for DHCP has exceeded (1024) the loop closes.
 
+Now that all the options are complete, I set up the actual response. Sending the packet down to the specific function it requires.
+
 ---
 ```mermaid
 flowchart TD
