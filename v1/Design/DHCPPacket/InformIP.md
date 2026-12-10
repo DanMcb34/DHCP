@@ -1,4 +1,4 @@
-# Inform
+# InformIP
 
 ## Description
 This handles the DHCPINFORM packets which are sent by hosts with static IPs.
