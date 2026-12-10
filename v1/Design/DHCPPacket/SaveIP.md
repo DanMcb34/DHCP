@@ -9,7 +9,6 @@ This handles DHCPREQUESTS packets across 2 scenarios:
 ---
 ```mermaid
 flowchart TD
-    subgraph SaveIPGroup [" "]
         Start[["SaveIP"]] --> LoadTemp[["tempFile =<br/>GetNetworkFile(TEMPFILENAME)"]]
         LoadTemp --> GetXID["strxid = string version<br/>of p.xid"]
         GetXID --> CheckTemp[["xidfail, subnetFileName =<br/>GetLeaserFile(tempFile[strxid])"]]
@@ -51,7 +50,6 @@ flowchart TD
         CheckMAC2 -- yes --> SendNACK["DHCPNACK"]
         SendNACK --> Done
         CheckMAC2 -- no --> Done
-    end
 
     style SaveIPGroup fill:transparent,stroke:#8957e5,stroke-width:2px
 ```
