@@ -50,8 +50,6 @@ flowchart TD
         CheckMAC2 -- yes --> SendNACK["DHCPNACK"]
         SendNACK --> Done
         CheckMAC2 -- no --> Done
-
-    style SaveIPGroup fill:transparent,stroke:#8957e5,stroke-width:2px
 ```
 ---
 >[!NOTE]
