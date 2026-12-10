@@ -67,4 +67,35 @@ This is my first ever attempt in handling any packets ever. So I was naturally v
 
 ### GetLeaseFile()
 [Flowchart](./Design/GetLeaseFile.md)
-[Code]
+[Code](./Code/DHCPPacketScript.go)
+
+**Logic:** This will iterate through [ScopeFile](./Design/ScopeFile.md) and compare the current IP with the NID. It will perform a bitwise AND operation with the subnet mask. If this matches the NID then the IP belongs in there.
+
+### CheckLeases()
+[Flowchart](./Design/CheckLeases.md)
+[Code](./Code/ManagementScript.go)
+
+**Logic:** This will iterate through [ScopeFile](./Design/ScopeFile.md) getting each [LeasePool](./Design/LeasePool.md). From there it will get every single lease and check if it has expired. Deleting it if it has.
+
+## RFC Compliance
+
+### RFC 2131
+**Definition:** *The Dynamic Host Configuration Protocol (DHCP) provides a framework for passing configuration information to hosts on a TCPIP network.*
+
+**Applied:** This takes in inputs from 67 and handles DISCOVER, REQUEST, DECLINE, RELEASE and INFORM packets correctly
+
+### RFC 2132
+**Definition:** *Configuration parameters and other control information are carried in tagged data items that are stored in the 'options' field of the DHCP message.*
+
+**Applied:** This manages the options: 53,50 and 55 correctly.
+
+### RFC 951
+**Definition:** *This RFC describes an IP/UDP bootstrap protocol (BOOTP) which allows a diskless client machine to discover its own IP address...*
+
+**Applied:** Binding ports 67/68 in [Start](./Design/Start.md), parsing the exact 236-byte header layout up to the mcookie magic cookie, flipping OP from 1 (BOOTREQUEST) to 2 (BOOTREPLY).
+
+### RFC 1542
+**Definition:** *Some aspects of the BOOTP protocol were rather loosely defined in its original specification. In particular, only a general description was provided for the behavior of 'BOOTP relay agents'...*
+
+**Applied:** Using GIADDR in [GetLeaseFile](./Design/GetLeaseFile.md) to resolve relayed subnet scopes.
+
