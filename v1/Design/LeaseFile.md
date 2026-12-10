@@ -1,20 +1,20 @@
 # Lease File
 
 ## Description
-This contains all the information that the DHCP server will need to properly give out IPs.
+This contains all the information that the DHCP server will need to properly give out IPs. Despite defining the subnet mask we still need the Pool Start and Pool end. This is for very small subnets (/30) that only routers will use. In that case we would want to use the entire range. Furthermore, we have a single exclusion range. This allows us to take a single chunk out of the pool, protecting a range of static IPs. The default gateway and DNS are used to help setup the requester with the correct details. Lease Length states how long the IP lease will be considered valid for. Then each Lease is stored in the Leases. This is kept track of by using the host number. Each holds the client's MAC address and the expiration timestamp
 
 ---
 | Field | Value / Structure | Purpose |
 | :--- | :--- | :--- |
-| **`NetworkID`** | `[NETID]` | Target IPv4 network identifier (matches the filename). |
-| **`SubnetMask`** | `[SubnetMask]` | Subnet mask distributed via **DHCP Option 1**. |
-| **`PoolStart` / `PoolEnd`** | `[PoolStartIP]` – `[PoolEndID]` | Allocatable IP address range for this scope. |
-| **`ExclusionStart` / `ExclusionEnd`** | `[ExclusionStartID]` – `[ExclusionEndID]` | Reserved static IP range excluded from dynamic allocation. |
-| **`DefaultGateway`** | `[DefaultGatewayID]` | Router IP distributed to clients via **DHCP Option 3**. |
-| **`LeaseLength`** | `[LeaseLength]` | Default lease duration in seconds (**DHCP Option 51**). |
-| **`DNS`** | `[DNSID]` | DNS server IP distributed to clients via **DHCP Option 6**. |
-| **`bitmap`** | `bitmap` | Bit-array tracking free (`0`) vs. allocated/excluded (`1`) host slots for fast IP assignment. |
-| **`Leases`** | `{ "[HostNum]": { "MAC", "LeaseTime" } }` | Nested map keyed by host number, storing the client's hardware address (`CHADDR`) and `[LeaseDate]` expiration timestamp. |
+| **`NetworkID`** | `[NETID]` | Network ID for the subnet in decimal |
+| **`SubnetMask`** | `[SubnetMask]` | Subnet mask in decimal |
+| **`PoolStart` / `PoolEnd`** | `[PoolStartIP]` – `[PoolEndID]` | States where IPs can be taken from |
+| **`ExclusionStart` / `ExclusionEnd`** | `[ExclusionStartID]` – `[ExclusionEndID]` | Allows for a cut inside the pool for any exclusions |
+| **`DefaultGateway`** | `[DefaultGatewayID]` | Router IP that all packets in this subnet will go to to leave this subnet |
+| **`LeaseLength`** | `[LeaseLength]` | Length of the lease |
+| **`DNS`** | `[DNSID]` | DNS for the subnet |
+| **`bitmap`** | `bitmap` | Bit array of all the possible leases in the subnet. 1 for taken/not useable and 0 for free |
+| **`Leases`** | `{ "[HostNum]": { "MAC", "LeaseTime" } }` | Nested map keyed by host number, storing the client's hardware address and `[LeaseDate]` expiration timestamp. |
 
 ```json
 {
