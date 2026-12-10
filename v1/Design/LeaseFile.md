@@ -18,21 +18,29 @@ This contains all the information that the DHCP server will need to properly giv
 
 ```json
 {
-  "NetworkID": "192.168.1.0",
-  "SubnetMask": "255.255.255.0",
-  "PoolStart": "192.168.1.10",
-  "PoolEnd": "192.168.1.250",
-  "ExclusionStart": "192.168.1.1",
-  "ExclusionEnd": "192.168.1.9",
-  "DefaultGateway": "192.168.1.1",
-  "LeaseLength": 86400,
-  "DNS": "1.1.1.1",
-  "bitmap": "11111111110000...",
-  "Leases": {
-    "10": {
-      "MAC": "AA:BB:CC:DD:EE:FF",
-      "LeaseTime": "2026-12-11T13:50:00Z"
-    }
+ "NetworkID": 3232235776,
+ "SubnetMask": 4294967040,
+ "PoolStart": 3232235777,
+ "PoolEnd": 3232235786,
+ "ExclusionStart": 3232235786,
+ "ExclusionEnd": 3232235791,
+ "DefaultGateway": 3232236030,
+ "LeaseLength": 86400,
+ "DNS": 84215045,
+ "bitmap": "1100000001",
+ "Leases": {
+  "0": {
+   "MAC": "",
+   "LeaseTime": "*"
+  },
+  "1": {
+   "MAC": "",
+   "LeaseTime": "static"
+  },
+  "10": {
+   "MAC": "",
+   "LeaseTime": "*"
   }
+ }
 }
 ```
